@@ -2,23 +2,24 @@ import Link from "next/link";
 import cn from "classnames";
 
 import { VIDEO_CATEGORIES } from "@/shared/constants/videoCategories";
-import { GetAllVideosDto } from "@/shared/types/serverTypes";
+import type { getVideos } from "@/shared/server/videos";
 import VideosList from "@/widgets/VideosLIst";
 
 import styles from "./HomeScreen.module.css";
 
 type HomeScreenProps = {
-  videos: GetAllVideosDto["videos"];
-  categories: typeof VIDEO_CATEGORIES;
-  categoryId: string;
+  videosData: Awaited<ReturnType<typeof getVideos>>;
 };
 
-const HomeScreen = ({ videos, categories, categoryId }: HomeScreenProps) => {
+const HomeScreen = ({ videosData }: HomeScreenProps) => {
+  const { videos, categories, categoryId } = videosData;
+  const visibleCategories = VIDEO_CATEGORIES.filter(({ id }) => id === "all" || categories.includes(id));
+
   return (
     <div className={styles.container}>
       <div className={styles.categoriesContainer}>
-        {categories?.length > 0 &&
-          categories?.map((category) => (
+        {visibleCategories.length > 0 &&
+          visibleCategories.map((category) => (
             <Link
               href={category.id !== "all" ? `/${category.id}` : "/"}
               key={category.id}

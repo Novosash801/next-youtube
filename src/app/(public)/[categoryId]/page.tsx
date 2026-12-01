@@ -27,13 +27,11 @@ export async function generateMetadata({ params }: CategoryIdPageProps): Promise
 
 export default async function CategoryIdPage({ params }: CategoryIdPageProps) {
   const { categoryId } = await params;
-  const { videos } = await getVideos(categoryId);
+  const videosData = await getVideos(categoryId);
 
   const activeCategory = VIDEO_CATEGORIES.find((category) => category.id === categoryId);
 
   if (!activeCategory) return notFound();
 
-  const anotherCategories = VIDEO_CATEGORIES.filter(({ id }) => id !== categoryId);
-
-  return <HomeScreen videos={videos} categories={anotherCategories} categoryId={categoryId} />;
+  return <HomeScreen videosData={videosData} />;
 }
