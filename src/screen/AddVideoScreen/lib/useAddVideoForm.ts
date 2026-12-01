@@ -46,6 +46,7 @@ export const useAddVideoForm = () => {
   const {
     register,
     handleSubmit,
+    reset,
     watch,
     formState: { errors },
   } = useForm<Inputs>({ resolver: zodResolver(schema) });
@@ -66,6 +67,7 @@ export const useAddVideoForm = () => {
         categoryId: data.videoCategory,
       }),
     });
+    reset();
   };
 
   return {

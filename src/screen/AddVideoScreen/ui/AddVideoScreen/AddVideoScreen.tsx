@@ -13,13 +13,14 @@ const AddVideoScreen = () => {
   return (
     <div className={styles.container}>
       <form className={styles.form} onSubmit={onSubmit}>
-        <select {...register("videoCategory")}>
+        <select {...register("videoCategory")} className={styles.select}>
           {VIDEO_CATEGORIES.map((category) => (
             <option value={category.id} key={category.id}>
               {category.title}
             </option>
           ))}
         </select>
+
         <label className={styles.label} htmlFor="video-url">
           <input className={styles.input} placeholder="ссылка на YouTube" type="text" {...register("videoUrl")} />
           <button className={styles.submitButton} type="submit">
