@@ -35,5 +35,5 @@ export default async function CategoryIdPage({ params }: CategoryIdPageProps) {
 
   const anotherCategories = VIDEO_CATEGORIES.filter(({ id }) => id !== categoryId);
 
-  return <HomeScreen videos={videos} categories={anotherCategories} />;
+  return <HomeScreen videos={videos} categories={anotherCategories} categoryId={categoryId} />;
 }

@@ -9,6 +9,7 @@ import styles from "./HomeScreen.module.css";
 type HomeScreenProps = {
   videos: GetAllVideosDto["videos"];
   categories: typeof VIDEO_CATEGORIES;
+  categoryId: string;
 };
 
 const HomeScreen = ({ videos, categories }: HomeScreenProps) => {
@@ -26,7 +27,6 @@ const HomeScreen = ({ videos, categories }: HomeScreenProps) => {
             </Link>
           ))}
       </div>
-
       <VideosList videos={videos} />
     </div>
   );

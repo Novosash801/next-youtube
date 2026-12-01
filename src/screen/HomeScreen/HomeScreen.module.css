@@ -5,14 +5,19 @@
 .categoriesContainer {
   display: flex;
   gap: 10px;
+  margin-bottom: 16px;
 }
 
 .categoryLink {
   border: 1px solid white;
   border-radius: 12px;
   padding: 8px 16px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 
   &:hover {
-    background-color: #342a28;
+    background-color: #fff;
+    color: #000;
   }
 }

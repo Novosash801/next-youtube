@@ -79,6 +79,7 @@ const VideoThumbnail = ({ videoId, title, authorName, authorUrl }: VideoThumbnai
             {authorName ?? "Название канала"}
           </Link>
         </div>
+        <button>Удалить видео</button>
       </div>
       <Link href={`/video/${videoId}`} className={styles.link} />
     </div>
