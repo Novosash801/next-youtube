@@ -17,12 +17,15 @@ const Header = ({ profileId }: HeaderProps) => {
       </Link>
 
       <div className={styles.rightPart}>
-        <Link href={`/editor/addVideo`} className={styles.addVideoLink}>
+        <Link href={`/auth/login`} className={styles.loginLink}>
+          Войти
+        </Link>
+        {/* <Link href={`/editor/addVideo`} className={styles.addVideoLink}>
           Создать
         </Link>
         <Link href={`/profile/${profileId}`} className={styles.yourProfileLink}>
           <div className={styles.hiddenText}>Перейти в профиль</div>
-        </Link>
+        </Link> */}
       </div>
     </header>
   );

@@ -1,7 +1,12 @@
 import React from "react";
+import Link from "next/link";
 
 const LoginPage = () => {
-  return <div>Login Page</div>;
+  return (
+    <div>
+      <Link href={"/auth/register"}>Создать аккаунт</Link>
+    </div>
+  );
 };
 
 export default LoginPage;

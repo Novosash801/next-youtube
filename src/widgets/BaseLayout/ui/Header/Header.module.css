@@ -5,7 +5,7 @@
   height: 100%;
 }
 
-.addVideoLink {
+.addVideoLink, .loginLink {
   display: flex;
   gap: 6px;
   align-items: center;
