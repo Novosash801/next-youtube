@@ -1,0 +1,46 @@
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100% - 32px, 420px);
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+
+  &::placeholder {
+    color: rgb(187 178 178 / 50%);
+  }
+}
+
+.errorMessage {
+  color: #e91212;
+}
+
+.registerLink {
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
