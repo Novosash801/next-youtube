@@ -28,8 +28,9 @@ export async function getVideos(categoryIdParam?: string | null, userIdParam?: s
   );
 
   const categories = [...new Set(videosData.map(({ categoryId }) => categoryId))];
+  const categoryId = categoryIdParam ?? "all";
 
-  return { videos, categories };
+  return { videos, categories, categoryId };
 }
 
 export async function getVideoById(videoId: string) {

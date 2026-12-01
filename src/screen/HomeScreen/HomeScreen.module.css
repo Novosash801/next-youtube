@@ -21,3 +21,9 @@
     color: #000;
   }
 }
+
+.activeCategoryLink {
+  background-color: #fff;
+  color: #000;
+  pointer-events: none;
+}

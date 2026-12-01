@@ -1,4 +1,5 @@
 import Link from "next/link";
+import cn from "classnames";
 
 import { VIDEO_CATEGORIES } from "@/shared/constants/videoCategories";
 import { GetAllVideosDto } from "@/shared/types/serverTypes";
@@ -12,7 +13,7 @@ type HomeScreenProps = {
   categoryId: string;
 };
 
-const HomeScreen = ({ videos, categories }: HomeScreenProps) => {
+const HomeScreen = ({ videos, categories, categoryId }: HomeScreenProps) => {
   return (
     <div className={styles.container}>
       <div className={styles.categoriesContainer}>
@@ -21,7 +22,9 @@ const HomeScreen = ({ videos, categories }: HomeScreenProps) => {
             <Link
               href={category.id !== "all" ? `/${category.id}` : "/"}
               key={category.id}
-              className={styles.categoryLink}
+              className={cn(styles.categoryLink, {
+                [styles.activeCategoryLink]: category.id === categoryId,
+              })}
             >
               {category.title}
             </Link>
