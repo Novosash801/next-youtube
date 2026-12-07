@@ -49,6 +49,10 @@ const LoginScreen = () => {
           {hasPasswordError && <p className={styles.errorMessage}>{hasPasswordError}</p>}
         </label>
 
+        <Link className={styles.authLink} href="/">
+          Войти
+        </Link>
+
         <Link className={styles.registerLink} href="/auth/register">
           Создать аккаунт
         </Link>

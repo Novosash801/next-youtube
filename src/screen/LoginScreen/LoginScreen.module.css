@@ -1,6 +1,8 @@
 .container {
   display: flex;
+  align-items: center;
   justify-content: center;
+  min-height: 100dvh;
 }
 
 .form {
@@ -35,7 +37,7 @@
   color: #e91212;
 }
 
-.registerLink {
+.registerLink, .authLink {
   color: #fff;
   text-align: center;
   text-decoration: none;
